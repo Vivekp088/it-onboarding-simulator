@@ -1,5 +1,24 @@
 # IT support & onboarding simulator
 
+[Launch Handoff Queue](https://vivekp088.github.io/apps/onboarding/) · [All applications](https://vivekp088.github.io/apps/)
+
+Resolve six onboarding checks and record the transfer to another technician.
+
+### Browser workflow
+
+Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+
+Check the queue for remaining steps. Each bar counts tickets still needing that check. Repeat a failed check with new evidence. Hand off only after six passes. This workflow creates no real accounts.
+
+Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+
+The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
+
+Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
+
+---
+
+
 [Portfolio](https://vivekp088.github.io/#onboarding) · [Python application](onboard.py) · [15 tests](test_onboard.py)
 
 A local SQLite ticket queue for practicing technician handoffs. Each ticket needs six checks. Only the latest decision for each check determines readiness. Previous exceptions stay in the event history.
