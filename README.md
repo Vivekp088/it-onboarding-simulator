@@ -1,23 +1,20 @@
-# IT support & onboarding simulator
+# IT onboarding and handoff
 
-[Launch Handoff Queue](https://vivekp088.github.io/apps/onboarding/) · [All applications](https://vivekp088.github.io/apps/)
+[Open a ticket](https://vivekp088.github.io/apps/onboarding/) · [Shift Desk](https://vivekp088.github.io/apps/desk/)
 
-Resolve six onboarding checks and record the transfer to another technician.
+A new starter has five approvals and one unresolved asset assignment. Can the next shift see exactly why the handoff stopped?
 
-### Browser workflow
+## Try the browser workflow
 
-Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+1. Open practice data. Select Device and inspect the original failure. Record another fail with a note and check that handoff stays disabled.
+2. When the fictional asset is assigned, log a pass with evidence. Record the handoff to another technician and download the notes. History retains both failures.
+3. Enter a fictional staff ID and choose a role. Download the staff CSV. In Shift Desk, select **Import staff CSV** to create the staff row. Assign an asset or a ticket. No personal details or technician notes travel in this CSV.
 
-Check the queue for remaining steps. Each bar counts tickets still needing that check. Repeat a failed check with new evidence. Hand off only after six passes. This workflow creates no real accounts.
+For the equivalent export after the Python walkthrough, run `python3 onboard.py export T1 STAFF-07 support > staff.csv` in a POSIX shell. The CLI checks handoff and role first. Use a fresh output filename. The browser and SQLite store their own histories.
 
-Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+[15 readiness tests](test_onboard.py) · [Two export tests](test_export.py)
 
-The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
-
-Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
-
----
-
+Open `web/index.html` to try the standalone browser tool. Run `node --test web/test.cjs` to exercise its data model.
 
 [Portfolio](https://vivekp088.github.io/#onboarding) · [Python application](onboard.py) · [15 tests](test_onboard.py)
 

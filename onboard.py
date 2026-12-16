@@ -1,5 +1,8 @@
 """Track simulated readiness decisions. No real accounts or devices are changed."""
 import argparse
+import csv
+import re
+import sys
 import json
 import sqlite3
 
@@ -67,12 +70,26 @@ def record(db, ticket, item, outcome, actor, note):
                    (ticket, item, outcome, actor, note))
 
 
+def export_staff(db, ticket, staff_id, role, stream):
+    """Send only a fictional ID and role to the browser Shift Desk importer."""
+    snapshot = status(db, ticket)
+    if not snapshot["recipient"] or snapshot["blockers"]:
+        raise ValueError("Complete handoff before export")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}", staff_id):
+        raise ValueError("Invalid staff ID")
+    if role not in ("support", "operations", "analyst"):
+        raise ValueError("Unknown role")
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerows([["id", "role"], [staff_id, role]])
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--db', default='tickets.sqlite')
     cmds = cli.add_subparsers(dest='cmd', required=True)
     for command, fields in [('new','ticket owner'), ('check','ticket item result actor note'),
-                            ('handoff','ticket recipient actor note'), ('show','ticket')]:
+                            ('handoff','ticket recipient actor note'), ('show','ticket'),
+                            ('export','ticket staff_id role')]:
         parser = cmds.add_parser(command)
         for field in fields.split():
             parser.add_argument(field, choices=CHECKS if field=='item' else None)
@@ -85,7 +102,10 @@ if __name__ == '__main__':
             record(db, args.ticket, args.item, args.result, args.actor, args.note)
         elif args.cmd == 'handoff':
             record(db, args.ticket, 'handoff', args.recipient, args.actor, args.note)
-        print(json.dumps(status(db, args.ticket), indent=2))
+        if args.cmd == 'export':
+            export_staff(db, args.ticket, args.staff_id, args.role, sys.stdout)
+        else:
+            print(json.dumps(status(db, args.ticket), indent=2))
     except (ValueError, sqlite3.Error) as error:
         cli.error(str(error))
     finally:
