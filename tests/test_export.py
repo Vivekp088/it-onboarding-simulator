@@ -1,6 +1,6 @@
 import io
 import unittest
-from onboard import CHECKS, create, export_staff, open_db, record
+from onboarding.workflow import CHECKS, create, export_staff, open_db, record
 
 
 class StaffExport(unittest.TestCase):

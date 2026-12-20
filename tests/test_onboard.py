@@ -1,6 +1,6 @@
 import sqlite3
 import unittest
-from onboard import open_db, create, record, status, CHECKS
+from onboarding.workflow import open_db, create, record, status, CHECKS
 
 
 class Readiness(unittest.TestCase):
