@@ -4,6 +4,14 @@
 
 A new starter has five approvals and one unresolved asset assignment. Can the next shift see exactly why the handoff stopped?
 
+## Repository layout
+
+- `onboarding/` — Python application and SQLite workflow.
+- `tests/` — Python regression tests.
+- `web/` — browser application and browser tests; public paths are unchanged.
+- `onboard.py` — compatibility entry point for existing CLI commands.
+- `.github/` — continuous integration and code ownership.
+
 ## Try the browser workflow
 
 1. Open practice data. Select Device and inspect the original failure. Record another fail with a note and check that handoff stays disabled.
@@ -12,11 +20,11 @@ A new starter has five approvals and one unresolved asset assignment. Can the ne
 
 For the equivalent export after the Python walkthrough, run `python3 onboard.py export T1 STAFF-07 support > staff.csv` in a POSIX shell. The CLI checks handoff and role first. Use a fresh output filename. The browser and SQLite store their own histories.
 
-[15 readiness tests](test_onboard.py) · [Two export tests](test_export.py)
+[15 readiness tests](tests/test_onboard.py) · [Two export tests](tests/test_export.py)
 
 Open `web/index.html` to try the standalone browser tool. Run `node --test web/test.cjs` to exercise its data model.
 
-[Portfolio](https://vivekp088.github.io/#onboarding) · [Python application](onboard.py) · [15 tests](test_onboard.py)
+[Portfolio](https://vivekp088.github.io/#onboarding) · [Python application](onboarding/workflow.py) · [15 tests](tests/test_onboard.py)
 
 A local SQLite ticket queue for practicing technician handoffs. Each ticket needs six checks. Only the latest decision for each check determines readiness. Previous exceptions stay in the event history.
 
