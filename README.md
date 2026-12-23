@@ -55,3 +55,9 @@ python -m unittest -v
 The final record shows nine events and no blockers. Handoff closes the ticket against further decisions. A write transaction keeps the recipient and handoff note together. To use a separate database, put `--db another.sqlite` before the subcommand.
 
 No live directory, authentication service or device management platform is connected. Never store passwords or employee information in the practice database.
+
+## Pass evidence to Shift Desk
+
+Open practice data, repair the failed device check and record the handoff. Enter a practice staff ID and the approved role. Review the summary before downloading the JSON. Import it once in [Shift Desk](https://vivekp088.github.io/apps/desk/) when the matching reader is available. CSV remains available for a staff-only transfer.
+
+The compact UTF-8 `staff-handoff/1` record carries the practice mode, source, ticket ID, closing time in Unix milliseconds, staff ID, role and six pass decisions. It excludes free-text notes and technician names. It is an unsigned practice record. A real administrator must verify approvals independently. Never enter credentials.
