@@ -1,5 +1,7 @@
 # IT onboarding and handoff
 
+[A device check blocks handoff · regression guide](CONTRIBUTING.md) · [All 10 demos](https://github.com/Vivekp088/Vivekp088/blob/main/docs/case-studies.md)
+
 [**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/apps/onboarding/)
 
 [Open a ticket](https://vivekp088.github.io/apps/onboarding/) · [Shift Desk](https://vivekp088.github.io/apps/desk/)
