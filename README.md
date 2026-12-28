@@ -1,5 +1,7 @@
 # IT onboarding and handoff
 
+[**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/apps/onboarding/)
+
 [Open a ticket](https://vivekp088.github.io/apps/onboarding/) · [Shift Desk](https://vivekp088.github.io/apps/desk/)
 
 A new starter has five approvals and one unresolved asset assignment. Can the next shift see exactly why the handoff stopped?
